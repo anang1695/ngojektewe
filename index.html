@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngojek Tewe | Solusi Transportasi Modern</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES (Pusat Kendali Warna) --- */
+        :root {
+            --primary-green: #00AA13; /* Warna Khas Ojek Online */
+            --dark-green: #00880e;
+            --text-dark: #1C1C1C;
+            --text-light: #4A4A4A;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        section { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: var(--white);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a:hover { color: var(--primary-green); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), 
+                        url('https://images.unsplash.com/photo-1558981403-c5f91cbba527?auto=format&fit=crop&q=80&w=1470') center/cover;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* --- LAYANAN SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-green);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 { margin-bottom: 15px; }
+
+        /* --- KALKULATOR TARIF --- */
+        #kalkulator {
+            background: var(--bg-light);
+            border-radius: 30px;
+        }
+
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .calc-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .price-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        .price-result h4 { font-size: 1.5rem; }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+
+        @media (max-width: 992px) {
+            .calc-wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* --- CONTACT --- */
+        #kontak {
+            text-align: center;
+        }
+
+        .contact-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: inline-block;
+            max-width: 600px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #AAA;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">NGOJEK TEWE</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#kalkulator">Cek Tarif</a></li>
+                <li><a href="#kontak">Hubungi Kami</a></li>
+            </ul>
+            <a href="#kontak" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+    <!-- HERO START -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Antar Jemput Cepat bersama Ngojek Tewe!</h1>
+                <p>Nikmati layanan transportasi terbaik dengan tarif transparan Rp1.500 per 100 meter. Aman, Nyaman, dan Terpercaya ke mana saja.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#kalkulator" class="btn btn-primary">Cek Tarif Dulu</a>
+                    <a href="https://wa.me/6285389452525?text=Halo%20Ngojek%20Tewe,%20saya%20mau%20order" class="btn" style="background: #25D366; color: white;">Order Via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- HERO END -->
+
+    <!-- LAYANAN START -->
+    <section id="layanan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Ngojek Tewe</h2>
+                <p>Kami hadir untuk memudahkan mobilitas harian Anda</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🛵</span>
+                    <h3>Tewe Ride</h3>
+                    <p>Antar jemput penumpang cepat sampai tujuan tanpa terjebak macet.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📦</span>
+                    <h3>Tewe Send</h3>
+                    <p>Kirim barang ringan ke manapun dengan kurir yang amanah.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛒</span>
+                    <h3>Tewe Shop</h3>
+                    <p>Titip belanja kebutuhan harian? Kami siap belanjakan untuk Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- LAYANAN END -->
+
+    <!-- KALKULATOR START -->
+    <section id="kalkulator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simulasi Tarif & Rute</h2>
+                <p>Masukkan jarak perjalanan Anda dalam KM</p>
+            </div>
+            
+            <div class="calc-wrapper">
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label>Lokasi Tujuan</label>
+                        <input type="text" id="search-location" placeholder="Contoh: Monas, Jakarta" oninput="updateMap()">
+                    </div>
+                    <div class="form-group">
+                        <label>Jarak Perjalanan (KM)</label>
+                        <input type="number" id="distance" step="0.1" placeholder="Masukkan jarak (KM)..." oninput="calculatePrice()">
+                    </div>
+                    <p style="font-size: 0.85rem; color: #777; margin-bottom: 10px;">*Tarif: Rp1.500 / 100 Meter (Rp15.000 / KM)</p>
+                    
+                    <div id="result-box" class="price-result">
+                        <p>Estimasi Biaya:</p>
+                        <h4 id="total-price">Rp0</h4>
+                    </div>
+                </div>
+
+                <div class="map-container" id="map-frame">
+                    <iframe id="gmap" src="https://maps.google.com/maps?q=jakarta&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- KALKULATOR END -->
+
+    <!-- KONTAK START -->
+    <section id="kontak">
+        <div class="container">
+            <div class="contact-box">
+                <h2>Sudah Siap Berangkat?</h2>
+                <p style="margin-bottom: 30px;">Klik tombol di bawah ini untuk terhubung langsung dengan operator Ngojek Tewe via WhatsApp.</p>
+                <a href="https://wa.me/6285389452525?text=Halo%20Ngojek%20Tewe,%20saya%20mau%20pesan%20layanan" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">
+                    Hubungi WhatsApp Kami
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- KONTAK END -->
+
+    <!-- FOOTER START -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">NGOJEK TEWE</div>
+            <p>&copy; 2026 Ngojek Tewe Indonesia. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Modern Transport Solution by Tinggalpesan</p>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <script>
+        // FUNGSI HITUNG HARGA
+        function calculatePrice() {
+            const distanceInput = document.getElementById('distance').value;
+            const resultBox = document.getElementById('result-box');
+            const priceDisplay = document.getElementById('total-price');
+
+            if (distanceInput > 0) {
+                // Logika: Rp1.500 per 100 meter = Rp15.000 per 1 KM
+                const calculation = distanceInput * 15000;
+                
+                const formattedPrice = new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(calculation);
+
+                priceDisplay.innerText = formattedPrice;
+                resultBox.style.display = 'block';
+            } else {
+                resultBox.style.display = 'none';
+            }
+        }
+
+        // FUNGSI UPDATE MAPS
+        let mapTimeout;
+        function updateMap() {
+            clearTimeout(mapTimeout);
+            mapTimeout = setTimeout(() => {
+                const location = document.getElementById('search-location').value;
+                const mapIframe = document.getElementById('gmap');
+                
+                if (location.length > 2) {
+                    mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(location)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
